@@ -5,101 +5,297 @@
     <link rel="icon" href="data:," />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Vitrine da plataforma de comunidade da Davitech TI (demonstração com dados fictícios)." />
+    <title>Demonstração · Plataforma Davitech TI</title>
     <meta name="theme-color" content="#173b2b" />
-    <title>Administração (demonstração) · Plataforma Davitech TI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
     <link href="css/style.css" rel="stylesheet" />
-    <link href="css/admin.css" rel="stylesheet" />
     <script defer src="js/demo-data.js"></script>
-    <script defer src="js/admin.js"></script>
+    <script defer src="js/app.js"></script>
   </head>
   <body>
-    <header class="topbar">
-      <div class="topbar-inner admin-topbar-inner">
-        <a class="brand-lockup brand-lockup-light" href="index.html" aria-label="Voltar à vitrine">
-          <span class="brand-mark" aria-hidden="true">✳</span>
-          <span>PLATAFORMA <strong>DAVITECH</strong></span>
-        </a>
-        <span class="admin-label">PAINEL ADMINISTRATIVO · DEMONSTRAÇÃO</span>
+    <div id="area" hidden>
+      <!-- Meu perfil: foto, emblema, progresso. Abre pelo avatar no canto superior direito. -->
+      <div class="consent-overlay perfil-overlay" id="perfil-overlay" role="dialog" aria-modal="true" aria-labelledby="perfil-titulo" hidden>
+        <div class="consent-box perfil-box">
+          <button class="perfil-fechar" id="perfil-fechar" type="button" aria-label="Fechar">×</button>
+          <div class="perfil-topo">
+            <button class="avatar-ampliar" id="avatar-ampliar" type="button" aria-label="Ver minha foto ampliada" title="Ver foto ampliada" disabled><span class="avatar avatar-grande" id="avatar-grande" data-nivel="nenhum"><span class="avatar-ini">?</span></span></button>
+            <div>
+              <h2 id="perfil-titulo">Meu perfil</h2>
+              <p class="perfil-nome-completo" id="perfil-nome-completo"></p>
+              <span class="emblema" id="perfil-emblema-chip" data-nivel="nenhum">Sem emblema ainda</span>
+            </div>
+          </div>
+          <div class="perfil-progresso" data-nivel="nenhum" id="perfil-progresso">
+            <div class="perfil-barra"><span id="perfil-barra"></span></div>
+            <p id="perfil-progresso-texto"></p>
+            <p class="perfil-acumulado" id="perfil-acumulado"></p>
+          </div>
+          <div class="perfil-foto">
+            <p class="perfil-foto-status" id="foto-status" role="status" hidden></p>
+            <div class="login-consent">
+              <input type="checkbox" id="foto-aceite" />
+              <label for="foto-aceite">Autorizo que minha foto, depois de aprovada, apareça para os demais membros da comunidade, no ranking. Posso remover quando quiser.</label>
+            </div>
+            <p class="perfil-regra">Use uma foto sua. Toda foto passa por aprovação antes de aparecer para os outros. Foto imprópria é recusada e a conta pode ser excluída.</p>
+            <input type="file" id="foto-arquivo" accept="image/*" hidden />
+            <button class="login-btn" id="foto-escolher" type="button" disabled>Inserir foto</button>
+            <button class="btn-esqueci" id="foto-remover" type="button" hidden>Remover minha foto</button>
+            <div class="login-error" id="foto-erro" role="alert"></div>
+          </div>
+          <p class="perfil-faixas">Emblemas pelo XP acumulado: Bronze 90 · Prata 500 · Ouro 1.500 · Diamante 4.000.</p>
+          <button class="btn-esqueci perfil-sair" id="perfil-sair" type="button">Restaurar dados da demonstração</button>
+        </div>
       </div>
-    </header>
 
-    <main class="admin-main">
-      <div class="preview-banner admin-aviso" role="status">DEMONSTRAÇÃO · nada é enviado a servidor · os dados ficam só neste navegador</div>
-      <div class="admin-heading">
-        <span class="eyebrow">PLATAFORMA DE COMUNIDADE</span>
-        <h1>XP dos participantes</h1>
-        <p>Escolha a ação, o participante e quantos XP. Depois abra a <a href="index.html#xp">vitrine</a> e veja o saldo, o extrato e o ranking mudarem.</p>
+      <!-- Ajustar a foto antes de usar: arrastar para enquadrar e aproximar. O recorte é feito no aparelho. -->
+      <div class="consent-overlay editor-overlay" id="editor-overlay" role="dialog" aria-modal="true" aria-labelledby="editor-titulo" hidden>
+        <div class="consent-box editor-box">
+          <h2 id="editor-titulo">Ajustar foto</h2>
+          <p>Arraste a foto para enquadrar e use o controle para aproximar. Só a parte dentro do círculo aparece no seu perfil.</p>
+          <div class="editor-area" id="editor-area">
+            <canvas id="editor-canvas" width="640" height="640" aria-label="Pré-visualização da foto"></canvas>
+            <span class="editor-mascara" aria-hidden="true"></span>
+          </div>
+          <label class="editor-zoom"><span aria-hidden="true">−</span><input id="editor-zoom" type="range" min="1" max="4" step="0.01" value="1" aria-label="Aproximar" /><span aria-hidden="true">+</span></label>
+          <div class="login-error" id="editor-erro" role="alert"></div>
+          <button class="login-btn" id="editor-ok" type="button">Usar esta foto</button>
+          <button class="btn-esqueci" id="editor-cancelar" type="button">Cancelar</button>
+        </div>
       </div>
 
-      <form class="admin-form" id="admin-points-form">
-        <div class="admin-field">
-          <label for="customer-phone">WhatsApp do participante</label>
-          <input id="customer-phone" name="telefone" type="tel" inputmode="numeric" autocomplete="off" placeholder="(65) 90000-0006" maxlength="20" required />
-        </div>
-        <div class="admin-field">
-          <label for="xp-operacao">Ação</label>
-          <select id="xp-operacao" required>
-            <option value="inserir">Inserir XP</option>
-            <option value="resgatar">Resgatar XP</option>
-            <option value="estorno">Estorno XP</option>
-          </select>
-        </div>
-        <div class="admin-field">
-          <label for="xp-quantidade">Quantidade de XP</label>
-          <input id="xp-quantidade" type="number" min="1" max="200000" step="1" inputmode="numeric" required />
-        </div>
-        <div class="admin-field">
-          <label for="points-reason">Motivo <span id="motivo-dica">(opcional; o participante vê no extrato dele)</span></label>
-          <input id="points-reason" name="motivo" type="text" maxlength="160" placeholder="Ex.: pedido do dia 20/11" />
-        </div>
-        <p class="admin-resumo" id="admin-resumo" role="status"></p>
-        <button class="admin-submit" id="admin-submit" type="submit">Inserir XP <span aria-hidden="true">→</span></button>
-        <p class="admin-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
-      </form>
+      <!-- Foto ampliada (como no WhatsApp): abre ao tocar na foto do perfil. -->
+      <div class="consent-overlay viewer-overlay" id="viewer-overlay" role="dialog" aria-modal="true" aria-label="Minha foto ampliada" hidden>
+        <button class="viewer-fechar" id="viewer-fechar" type="button" aria-label="Fechar">×</button>
+        <figure class="viewer-fig">
+          <div class="viewer-img" id="viewer-img" data-nivel="nenhum"></div>
+          <figcaption id="viewer-legenda"></figcaption>
+        </figure>
+      </div>
 
-      <p class="admin-note"><strong>Inserir</strong> soma ao saldo e ao XP acumulado. <strong>Resgatar</strong> desconta só do saldo (precisa de pelo menos 1.000 XP de saldo); o XP acumulado, o emblema e o ranking não caem. <strong>Estorno</strong> desfaz um lançamento errado: desconta do saldo e do acumulado, e o motivo é obrigatório. Limite de 200.000 XP por operação.</p>
+      <div class="topbar">
+        <div class="topbar-inner">
+          <a class="brand-lockup" href="#inicio" data-page="inicio" aria-label="Plataforma Davitech, início"><span class="brand-mark" aria-hidden="true">✳</span><span>PLATAFORMA <strong>DAVITECH</strong></span></a>
+          <nav class="topbar-nav" id="topbar-nav" aria-label="Navegação da comunidade">
+            <a href="#inicio" data-page="inicio" aria-current="page">Início</a>
+            <a href="#destaque" data-page="destaque">Destaque</a>
+            <a href="#servicos" data-page="servicos">Serviços</a>
+            <a href="#catalogo" data-page="catalogo">Catálogo</a>
+            <a href="#materiais" data-page="materiais">Materiais</a>
+            <a href="#xp" data-page="xp">Meu XP</a>
+            <a href="#ranking" data-page="ranking">Ranking</a>
+          </nav>
+          <div class="topbar-acoes">
+            <a class="topbar-cta" id="topbar-whats" href="#">Falar com a equipe <span aria-hidden="true">↗</span></a>
+            <button class="avatar-btn" id="avatar-btn" type="button" aria-haspopup="dialog" aria-label="Abrir meu perfil" title="Meu perfil">
+              <span class="avatar" id="avatar-topo" data-nivel="nenhum"><span class="avatar-ini">?</span></span>
+            </button>
+          </div>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="topbar-nav" aria-expanded="false" title="Abrir menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
 
-      <section class="admin-secao" aria-labelledby="clientes-titulo">
-        <div class="admin-heading">
-          <span class="eyebrow">PARTICIPANTES</span>
-          <h2 id="clientes-titulo">Participantes de exemplo</h2>
-          <p>Toque em uma linha para preencher o WhatsApp no formulário.</p>
-        </div>
-        <div class="admin-tabela-wrap">
-          <table class="admin-tabela">
-            <thead><tr><th scope="col">Nome</th><th scope="col">WhatsApp</th><th scope="col">Saldo</th><th scope="col">Acumulado</th><th scope="col">Situação</th></tr></thead>
-            <tbody id="demo-clientes"></tbody>
-          </table>
-        </div>
-      </section>
+      <main class="page-container">
+        <section class="app-page is-active" id="page-inicio" data-page-view="inicio">
+          <header class="hero">
+            <div class="hero-content">
+              <span class="eyebrow">PLATAFORMA DE COMUNIDADE · VITRINE</span>
+              <h1>Sua comunidade em um só lugar, <em>crescendo junto.</em></h1>
+              <p>Bem-vindo à vitrine da plataforma de comunidade da Davitech TI. Aqui você vê, com dados fictícios, como ficam as publicações, o catálogo, os materiais, o XP e o ranking.</p>
+              <div class="lote-badge"><span class="ponto"></span><span id="lote-texto"></span></div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+              <div class="hero-leaf">✳</div>
+              <span class="hero-art-caption">CONECTAR · COMPARTILHAR · CRESCER</span>
+            </div>
+          </header>
+          <div class="content-shell home-shell">
+            <section class="points-summary" aria-label="Seu perfil e seu XP">
+              <div><span class="eyebrow">BEM-VINDO À COMUNIDADE</span><h2 id="perfil-nome">Participante</h2><span class="emblema" id="perfil-emblema" data-nivel="nenhum">Sem emblema ainda</span></div>
+              <div class="points-balance"><span>Seu XP para resgate</span><strong id="perfil-pontos">0</strong><a class="points-link" href="#xp" data-page="xp">Como ganhar XP e ver meu extrato →</a></div>
+            </section>
+            <section class="community-card">
+              <div class="community-icon" aria-hidden="true">↗</div>
+              <div class="community-copy"><span class="eyebrow eyebrow-light">CRESCIMENTO EM COMUNIDADE</span><h2>Faça parte do nosso grupo.</h2><p>Troque experiências, acompanhe novidades e fique por dentro das publicações da comunidade.</p></div>
+              <a class="btn-grupo" id="btn-grupo" href="#">Entrar no grupo <span aria-hidden="true">→</span></a>
+            </section>
+          </div>
+        </section>
 
-      <section class="admin-secao" aria-labelledby="mov-titulo">
-        <div class="admin-heading">
-          <span class="eyebrow">HISTÓRICO</span>
-          <h2 id="mov-titulo">Últimas movimentações</h2>
-        </div>
-        <div class="admin-tabela-wrap">
-          <table class="admin-tabela">
-            <thead><tr><th scope="col">Data</th><th scope="col">Participante</th><th scope="col">XP</th><th scope="col">Motivo</th></tr></thead>
-            <tbody id="demo-movimentacoes"></tbody>
-          </table>
-        </div>
-      </section>
+        <section class="app-page" id="page-destaque" data-page-view="destaque">
+          <div class="content-shell content-page-shell">
+            <section class="video-section" aria-labelledby="video-heading">
+              <div class="section-heading">
+                <div><span class="eyebrow">UM RECADO DA EQUIPE</span><h2 id="video-heading">Publicação em destaque</h2></div>
+                <span class="section-index">01 / DESTAQUE</span>
+              </div>
+              <div class="video-card"><div class="video-wrap" id="video-wrap"></div></div>
+            </section>
+            <section class="welcome-note">
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <div><p>Oi! Que bom ter você aqui. Esta é uma área de publicações de exemplo: a equipe publica um vídeo ou recado do mês e os materiais completos ficam na aba Materiais. <b>Todo o conteúdo desta demonstração é fictício.</b></p><div class="assinatura">Equipe da Plataforma <span>·</span> Davitech TI</div></div>
+            </section>
+          </div>
+        </section>
 
-      <section class="admin-fotos" aria-labelledby="fotos-titulo">
-        <div class="admin-heading">
-          <span class="eyebrow">MODERAÇÃO</span>
-          <h2 id="fotos-titulo">Fotos em análise</h2>
-          <p>Toda foto nova fica escondida dos outros participantes até você aprovar. Ao recusar, a foto é apagada e o participante recebe o aviso para enviar outra. Envie uma foto pelo perfil, na vitrine, e ela aparece aqui.</p>
-        </div>
-        <p class="admin-feedback" id="fotos-feedback" role="status" aria-live="polite"></p>
-        <ul class="admin-fotos-lista" id="fotos-lista"></ul>
-      </section>
+        <section class="app-page" id="page-servicos" data-page-view="servicos">
+          <div class="content-shell servicos-shell">
+            <section class="servicos-section" aria-labelledby="servicos-titulo">
+              <div class="section-heading guides-heading">
+                <div><span class="eyebrow">DAVITECH TI</span><h2 id="servicos-titulo">Criação de plataformas e portfólios</h2><p>Sites e sistemas sob medida, do primeiro rascunho à publicação.</p></div>
+                <span class="section-index">02 / SERVIÇOS</span>
+              </div>
+              <div class="servicos-grid">
+                <article class="servico-card">
+                  <span class="servico-icone" aria-hidden="true">✳</span>
+                  <h3>Plataformas de comunidade</h3>
+                  <p>Uma área só para o seu público: acesso por código no WhatsApp, perfil com foto, XP e emblemas, ranking, extrato e painel administrativo. Exatamente o que você está vendo nesta vitrine.</p>
+                  <ul>
+                    <li>Publicações, vídeos e materiais em PDF</li>
+                    <li>Sistema de XP, resgates e estornos</li>
+                    <li>Painel para a equipe e moderação de fotos</li>
+                  </ul>
+                </article>
+                <article class="servico-card">
+                  <span class="servico-icone" aria-hidden="true">◧</span>
+                  <h3>Portfólios profissionais</h3>
+                  <p>Um site para mostrar quem você é e o que já fez: projetos, trajetória e contato, rápido no celular e fácil de atualizar. Ótimo para profissionais, estudantes e pequenos negócios.</p>
+                  <ul>
+                    <li>Páginas de projetos e de apresentação</li>
+                    <li>Domínio próprio e publicação</li>
+                    <li>Visual alinhado à sua marca</li>
+                  </ul>
+                </article>
+              </div>
 
-      <button class="btn-esqueci demo-reset" id="demo-restaurar" type="button">Restaurar dados da demonstração</button>
-    </main>
+              <h3 class="xp-sub">Como funciona</h3>
+              <ol class="servicos-passos">
+                <li><strong>Conversa.</strong> Entendemos o seu objetivo e o seu público.</li>
+                <li><strong>Protótipo.</strong> Você vê uma vitrine navegável antes de qualquer compromisso.</li>
+                <li><strong>Desenvolvimento.</strong> Construímos e testamos com os seus dados.</li>
+                <li><strong>Publicação e suporte.</strong> Colocamos no ar e acompanhamos os primeiros ajustes.</li>
+              </ol>
+              <p class="xp-exemplo">Valores e prazos sob consulta, conforme o tamanho do projeto.</p>
+              <a class="btn-whats servicos-cta" id="btn-servicos" href="#">Pedir um orçamento <span aria-hidden="true">↗</span></a>
+            </section>
+          </div>
+        </section>
+
+        <section class="app-page" id="page-catalogo" data-page-view="catalogo">
+          <div class="content-shell product-page-shell">
+            <section class="products-section" aria-labelledby="products-heading">
+              <div class="promo-banner">
+                <div class="promo-badge" aria-hidden="true">NOVIDADE</div>
+                <h1>Uma vitrine de pacotes para a sua comunidade.</h1>
+                <p>Esta área mostra como a plataforma exibe itens à venda. Pacotes e valores são apenas exemplos.</p>
+              </div>
+              <div class="section-heading guides-heading">
+                <div><span class="eyebrow">LINHAS DISPONÍVEIS</span><h2 id="products-heading">Escolha o pacote ideal</h2><p>Compare as linhas e os tamanhos.</p></div>
+                <span class="section-index">03 / CATÁLOGO</span>
+              </div>
+              <div class="product-tabs" role="group" aria-label="Linha de pacotes">
+                <button type="button" class="product-tab is-active" data-product-line="essencial" aria-pressed="true">Linha Essencial</button>
+                <button type="button" class="product-tab" data-product-line="plus" aria-pressed="false">Linha Plus</button>
+              </div>
+              <div class="product-grid" id="product-grid" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="app-page" id="page-materiais" data-page-view="materiais">
+          <div class="content-shell guides-page-shell">
+            <section class="pdf-section" aria-labelledby="guides-heading">
+              <div class="section-heading guides-heading">
+                <div><span class="eyebrow">BIBLIOTECA</span><h2 id="guides-heading">Materiais e publicações</h2><p>Guias, regulamentos e novidades em PDF (exemplos).</p></div>
+                <span class="section-index">04 / MATERIAIS</span>
+              </div>
+              <div class="pdf-grid" id="pdf-grid"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="app-page" id="page-xp" data-page-view="xp">
+          <div class="content-shell xp-page-shell">
+            <section class="xp-section" aria-labelledby="xp-titulo">
+              <div class="section-heading guides-heading">
+                <div><span class="eyebrow">PLATAFORMA DE COMUNIDADE</span><h2 id="xp-titulo">Meu XP</h2><p>O XP mostra o que você já fez na comunidade. Ele não vale dinheiro: serve para subir de emblema e para resgatar brindes.</p></div>
+                <span class="section-index">05 / XP</span>
+              </div>
+              <div class="xp-numeros">
+                <div class="xp-numero"><span>XP para resgate</span><strong id="xp-saldo">0</strong></div>
+                <div class="xp-numero"><span>XP acumulado (emblema e ranking)</span><strong id="xp-total">0</strong></div>
+              </div>
+
+              <h3 class="xp-sub">Como ganhar XP (valores de exemplo)</h3>
+              <table class="xp-tabela">
+                <thead><tr><th scope="col">O que você faz</th><th scope="col">XP</th></tr></thead>
+                <tbody>
+                  <tr><td>Compra de R$ 1</td><td>10 XP</td></tr>
+                  <tr><td>Vídeo publicado</td><td>30 XP</td></tr>
+                  <tr><td>Foto</td><td>15 XP</td></tr>
+                  <tr><td>Relato em áudio</td><td>15 XP</td></tr>
+                  <tr><td>Relato em texto</td><td>10 XP</td></tr>
+                  <tr><td>Bônus de recompra</td><td>50 XP</td></tr>
+                </tbody>
+              </table>
+              <p class="xp-exemplo">Exemplo: uma compra de R$ 150 rende 1.500 XP.</p>
+
+              <h3 class="xp-sub">Brindes</h3>
+              <p class="xp-texto">Brindes só podem ser resgatados a partir de <strong>1.000 XP</strong> de saldo. <strong>1.500 XP = 1 brinde de exemplo.</strong> Ao resgatar, o valor sai do seu saldo, mas o seu XP acumulado, o seu emblema e a sua posição no ranking continuam como estão. Para resgatar, fale com a equipe.</p>
+
+              <h3 class="xp-sub">Regras</h3>
+              <ul class="xp-regras">
+                <li>O XP não vale dinheiro, não pode ser vendido, trocado por dinheiro nem passado para outra pessoa.</li>
+                <li>Compras rendem XP depois da entrega. Foto, vídeo e relato rendem XP depois que a equipe aprova o conteúdo.</li>
+                <li>Quem envia foto, vídeo ou relato em troca de XP autoriza o uso do conteúdo pela plataforma, com o seu primeiro nome, e o conteúdo poderá ser identificado como depoimento de participante que ganhou XP. Conteúdo ofensivo é recusado.</li>
+                <li>Lançamento feito por engano pode ser corrigido pela equipe e aparece no seu extrato.</li>
+                <li>Brindes valem enquanto houver estoque. As regras podem mudar com aviso aqui na plataforma; o XP já ganho é mantido.</li>
+              </ul>
+
+              <h3 class="xp-sub">Meu extrato</h3>
+              <p class="community-ranking-feedback" id="xp-extrato-feedback" role="status" aria-live="polite"></p>
+              <ul class="xp-extrato" id="xp-extrato"></ul>
+            </section>
+          </div>
+        </section>
+
+        <section class="app-page" id="page-ranking" data-page-view="ranking">
+          <div class="content-shell ranking-page-shell">
+            <section class="ranking-page-section" aria-labelledby="community-ranking-heading">
+              <div class="section-heading guides-heading">
+                <div><span class="eyebrow">PLATAFORMA DE COMUNIDADE</span><h2 id="community-ranking-heading">Ranking de XP</h2><p>O ranking mostra o XP acumulado de cada participante. Resgatar um brinde não faz você perder posição.</p></div>
+                <span class="section-index">06 / RANKING</span>
+              </div>
+              <p class="community-ranking-feedback" id="community-ranking-feedback" role="status" aria-live="polite">Carregando ranking...</p>
+              <div class="community-ranking-table-wrap">
+                <table class="community-ranking-table">
+                  <thead><tr><th scope="col">Posição</th><th scope="col">Nome</th><th scope="col">XP</th></tr></thead>
+                  <tbody id="community-ranking-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-main">
+          <div class="brand-lockup brand-lockup-light"><span class="brand-mark" aria-hidden="true">✳</span><span>PLATAFORMA <strong>DAVITECH</strong></span></div>
+          <div class="footer-contact"><span class="eyebrow eyebrow-light">PRECISA DE AJUDA?</span><h2>Conte com a gente.</h2><p>Fale com a equipe para tirar suas dúvidas.</p><a class="btn-whats" id="btn-whats" href="#">Falar no WhatsApp <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="footer-links">
+          <a class="footer-link" href="./privacidade.html">Política de Privacidade (modelo)</a>
+          <a class="footer-link" href="./admin.html">Painel administrativo (demonstração)</a>
+        </div>
+        <div class="footer-bottom"><span>Plataforma Davitech TI (demonstração) · CNPJ 00.000.000/0001-00 (fictício) · Cidade Exemplo, MT</span><span class="footer-credit">Desenvolvido por <a href="https://davitech.com.br" target="_blank" rel="noopener noreferrer">Davitech TI</a></span></div>
+      </footer>
+    </div>
+    <div class="demo-toast" id="demo-toast" role="status" aria-live="polite" hidden></div>
   </body>
 </html>
