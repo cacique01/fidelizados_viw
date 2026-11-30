@@ -463,8 +463,8 @@ function renderizar(c) {
   placeholder.textContent = "▶ Aqui aparece o vídeo ou recado do mês (demonstração: nenhum vídeo configurado).";
   wrap.append(placeholder);
 
-  for (const id of ["btn-grupo", "btn-whats", "topbar-whats"]) {
-    $(id).addEventListener("click", (e) => { e.preventDefault(); aviso("Demonstração: este botão abriria o WhatsApp da equipe."); });
+  for (const id of ["btn-grupo", "btn-whats", "topbar-whats", "btn-servicos"]) {
+    $(id).addEventListener("click", (e) => { e.preventDefault(); aviso("Demonstração: este botão abriria o WhatsApp da Davitech TI."); });
   }
 
   const grid = $("pdf-grid");
@@ -543,7 +543,7 @@ banner.className = "preview-banner";
 banner.setAttribute("role", "status");
 banner.append("VERSÃO DE DEMONSTRAÇÃO · dados fictícios · tente lançar XP no ");
 const linkAdmin = document.createElement("a");
-linkAdmin.href = "admin.html";
+linkAdmin.href = "./admin.html";
 linkAdmin.textContent = "painel administrativo";
 banner.append(linkAdmin);
 area.prepend(banner);
