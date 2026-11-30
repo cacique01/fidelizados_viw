@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#173b2b" />
+    <title>Administração (demonstração) · Plataforma Davitech TI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/admin.css" rel="stylesheet" />
+    <script defer src="js/demo-data.js"></script>
+    <script defer src="js/admin.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner admin-topbar-inner">
+        <a class="brand-lockup brand-lockup-light" href="index.html" aria-label="Voltar à vitrine">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>PLATAFORMA <strong>DAVITECH</strong></span>
+        </a>
+        <span class="admin-label">PAINEL ADMINISTRATIVO · DEMONSTRAÇÃO</span>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="preview-banner admin-aviso" role="status">DEMONSTRAÇÃO · nada é enviado a servidor · os dados ficam só neste navegador</div>
+      <div class="admin-heading">
+        <span class="eyebrow">PLATAFORMA DE COMUNIDADE</span>
+        <h1>XP dos participantes</h1>
+        <p>Escolha a ação, o participante e quantos XP. Depois abra a <a href="index.html#xp">vitrine</a> e veja o saldo, o extrato e o ranking mudarem.</p>
+      </div>
+
+      <form class="admin-form" id="admin-points-form">
+        <div class="admin-field">
+          <label for="customer-phone">WhatsApp do participante</label>
+          <input id="customer-phone" name="telefone" type="tel" inputmode="numeric" autocomplete="off" placeholder="(65) 90000-0006" maxlength="20" required />
+        </div>
+        <div class="admin-field">
+          <label for="xp-operacao">Ação</label>
+          <select id="xp-operacao" required>
+            <option value="inserir">Inserir XP</option>
+            <option value="resgatar">Resgatar XP</option>
+            <option value="estorno">Estorno XP</option>
+          </select>
+        </div>
+        <div class="admin-field">
+          <label for="xp-quantidade">Quantidade de XP</label>
+          <input id="xp-quantidade" type="number" min="1" max="200000" step="1" inputmode="numeric" required />
+        </div>
+        <div class="admin-field">
+          <label for="points-reason">Motivo <span id="motivo-dica">(opcional; o participante vê no extrato dele)</span></label>
+          <input id="points-reason" name="motivo" type="text" maxlength="160" placeholder="Ex.: pedido do dia 20/11" />
+        </div>
+        <p class="admin-resumo" id="admin-resumo" role="status"></p>
+        <button class="admin-submit" id="admin-submit" type="submit">Inserir XP <span aria-hidden="true">→</span></button>
+        <p class="admin-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="admin-note"><strong>Inserir</strong> soma ao saldo e ao XP acumulado. <strong>Resgatar</strong> desconta só do saldo (precisa de pelo menos 1.000 XP de saldo); o XP acumulado, o emblema e o ranking não caem. <strong>Estorno</strong> desfaz um lançamento errado: desconta do saldo e do acumulado, e o motivo é obrigatório. Limite de 200.000 XP por operação.</p>
+
+      <section class="admin-secao" aria-labelledby="clientes-titulo">
+        <div class="admin-heading">
+          <span class="eyebrow">PARTICIPANTES</span>
+          <h2 id="clientes-titulo">Participantes de exemplo</h2>
+          <p>Toque em uma linha para preencher o WhatsApp no formulário.</p>
+        </div>
+        <div class="admin-tabela-wrap">
+          <table class="admin-tabela">
+            <thead><tr><th scope="col">Nome</th><th scope="col">WhatsApp</th><th scope="col">Saldo</th><th scope="col">Acumulado</th><th scope="col">Situação</th></tr></thead>
+            <tbody id="demo-clientes"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-secao" aria-labelledby="mov-titulo">
+        <div class="admin-heading">
+          <span class="eyebrow">HISTÓRICO</span>
+          <h2 id="mov-titulo">Últimas movimentações</h2>
+        </div>
+        <div class="admin-tabela-wrap">
+          <table class="admin-tabela">
+            <thead><tr><th scope="col">Data</th><th scope="col">Participante</th><th scope="col">XP</th><th scope="col">Motivo</th></tr></thead>
+            <tbody id="demo-movimentacoes"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-fotos" aria-labelledby="fotos-titulo">
+        <div class="admin-heading">
+          <span class="eyebrow">MODERAÇÃO</span>
+          <h2 id="fotos-titulo">Fotos em análise</h2>
+          <p>Toda foto nova fica escondida dos outros participantes até você aprovar. Ao recusar, a foto é apagada e o participante recebe o aviso para enviar outra. Envie uma foto pelo perfil, na vitrine, e ela aparece aqui.</p>
+        </div>
+        <p class="admin-feedback" id="fotos-feedback" role="status" aria-live="polite"></p>
+        <ul class="admin-fotos-lista" id="fotos-lista"></ul>
+      </section>
+
+      <button class="btn-esqueci demo-reset" id="demo-restaurar" type="button">Restaurar dados da demonstração</button>
+    </main>
+  </body>
+</html>
