@@ -25,10 +25,10 @@ function retrato(fundo, pele, roupa, cabelo) {
 }
 
 const FOTOS = {
-  helena: retrato("#cfe3d4", "#e8b996", "#3f7552", "#3a2a22"),
-  rafael: retrato("#f3e2c0", "#c98f66", "#173b2b", "#1f1a17"),
-  tiago: retrato("#d8e0f0", "#f0c9a8", "#59421f", "#6b4a2f"),
-  otavio: retrato("#e9d6e6", "#b9805a", "#4a5a8a", "#2a2220"),
+  helena: retrato("#d4e6f7", "#e8b996", "#0f6fd1", "#3a2a22"),
+  rafael: retrato("#d9f4fb", "#c98f66", "#0a2540", "#1f1a17"),
+  tiago: retrato("#dfe8f5", "#f0c9a8", "#168bff", "#6b4a2f"),
+  otavio: retrato("#e3eef8", "#b9805a", "#0d3b73", "#2a2220"),
 };
 
 const iso = (dia, mes = 11) => new Date(Date.UTC(2026, mes - 1, dia, 15, 0, 0)).toISOString();
@@ -66,20 +66,50 @@ function semente() {
 }
 
 let estado = null;
+// true quando o navegador bloqueia ou recusa o localStorage (modo privado, navegador embutido de app, cota cheia).
+// Nesse caso o estado só existe em memória e NÃO pode ser descartado ao "recarregar" (senão o XP e a foto somem ao trocar de aba).
+let semArmazenamento = false;
+
+// Confere o formato do que veio do localStorage. Um estado antigo, editado ou incompleto (sem o perfil da demonstração,
+// com cliente sem extrato, números inválidos…) fazia a página quebrar com "Cannot read properties of null".
+function estadoValido(lido) {
+  if (!lido || lido.versao !== 1 || !Array.isArray(lido.clientes) || !lido.clientes.length) return false;
+  for (const c of lido.clientes) {
+    if (!c || typeof c !== "object") return false;
+    if (typeof c.nome !== "string" || typeof c.telefone !== "string") return false;
+    if (!Number.isSafeInteger(c.total) || !Number.isSafeInteger(c.saldo)) return false;
+    if (!Array.isArray(c.extrato)) return false;
+    if (c.foto != null && typeof c.foto !== "string") return false;
+  }
+  return lido.clientes.some((c) => c.telefone === TELEFONE_PERFIL && c.ativo !== false); // precisa existir o perfil "logado"
+}
+
 function carregar() {
+  let bruto = null;
   try {
-    const bruto = window.localStorage.getItem(CHAVE);
-    if (bruto) {
-      const lido = JSON.parse(bruto);
-      if (lido && lido.versao === 1 && Array.isArray(lido.clientes)) return lido;
-    }
-  } catch { /* armazenamento bloqueado: segue só em memória */ }
+    bruto = window.localStorage.getItem(CHAVE);
+    semArmazenamento = false;
+  } catch {
+    semArmazenamento = true; // armazenamento bloqueado: segue com o que já está em memória
+    return estado && estadoValido(estado) ? estado : semente();
+  }
+  if (bruto) {
+    let lido = null;
+    try { lido = JSON.parse(bruto); } catch { /* JSON ilegível: tratado abaixo como estado inválido */ }
+    if (estadoValido(lido)) return lido;
+    try { window.localStorage.removeItem(CHAVE); } catch { /* ignora */ } // descarta o estado inválido em vez de quebrar de novo no próximo acesso
+  }
   return semente();
 }
 function salvar() {
-  try { window.localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch { /* sem armazenamento: o estado vale só nesta página */ }
+  try { window.localStorage.setItem(CHAVE, JSON.stringify(estado)); semArmazenamento = false; }
+  catch { semArmazenamento = true; /* o estado vale só nesta página */ }
 }
-function recarregar() { estado = carregar(); return estado; }
+function recarregar() {
+  if (semArmazenamento && estado) return estado; // o que está em memória é a versão mais nova: não troque por uma cópia antiga/inexistente
+  estado = carregar();
+  return estado;
+}
 function restaurar() {
   estado = semente();
   try { window.localStorage.removeItem(CHAVE); } catch { /* ignora */ }

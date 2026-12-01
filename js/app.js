@@ -54,7 +54,7 @@ document.addEventListener("click", (event) => {
   if (!link) return;
   event.preventDefault();
   const pagina = link.dataset.page;
-  history.pushState({ page: pagina }, "", `#${pagina}`);
+  try { history.pushState({ page: pagina }, "", `#${pagina}`); } catch { location.hash = pagina; } // pushState pode ser bloqueado em alguns navegadores embutidos
   mostrarPagina(pagina);
 });
 window.addEventListener("popstate", () => mostrarPagina(location.hash.slice(1) || "inicio"));
@@ -393,7 +393,7 @@ function renderizarRanking(clientes) {
   body.replaceChildren();
   clientes.forEach((cliente, index) => {
     const linha = document.createElement("tr");
-    const nivel = Object.hasOwn(ROTULOS, cliente.nivel) ? cliente.nivel : "nenhum";
+    const nivel = Object.prototype.hasOwnProperty.call(ROTULOS, cliente.nivel) ? cliente.nivel : "nenhum";
     const celulaPos = document.createElement("td");
     celulaPos.textContent = String(index + 1);
     const celulaNome = document.createElement("td");

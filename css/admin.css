@@ -8,7 +8,7 @@ body {
 }
 
 .admin-label {
-  color: #d7bd8e;
+  color: #7fe9ff;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .16em;
@@ -47,7 +47,7 @@ body {
   display: grid;
   gap: 18px;
   padding: 26px;
-  border: 1px solid #e1e4d9;
+  border: 1px solid #d9e5f0;
   border-radius: 8px;
   background: var(--paper);
   box-shadow: var(--shadow);
@@ -70,7 +70,7 @@ body {
   width: 100%;
   min-height: 48px;
   padding: 0 13px;
-  border: 1px solid #d9dfd6;
+  border: 1px solid #cfdcea;
   border-radius: 6px;
   outline: none;
   background: #fff;
@@ -80,11 +80,11 @@ body {
 
 .admin-field input:focus {
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(63, 117, 82, .13);
+  box-shadow: 0 0 0 3px rgba(22, 139, 255, .13);
 }
 
 .admin-field input::placeholder {
-  color: #a2aaa0;
+  color: #98aabb;
 }
 
 .admin-submit {
@@ -185,7 +185,7 @@ body {
   align-items: center;
   gap: 16px;
   padding: 14px;
-  border: 1px solid #e1e4d9;
+  border: 1px solid #d9e5f0;
   border-radius: 8px;
   background: var(--paper);
 }
@@ -239,7 +239,7 @@ body {
 }
 
 .admin-foto-botoes .recusar {
-  background: #f7e4e1;
+  background: #fbe5e2;
   color: var(--danger);
 }
 
@@ -266,7 +266,7 @@ body {
   width: 100%;
   min-height: 48px;
   padding: 0 13px;
-  border: 1px solid #d9dfd6;
+  border: 1px solid #cfdcea;
   border-radius: 6px;
   outline: none;
   background: #fff;
@@ -276,7 +276,7 @@ body {
 
 .admin-field select:focus {
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(63, 117, 82, .13);
+  box-shadow: 0 0 0 3px rgba(22, 139, 255, .13);
 }
 
 .admin-field[hidden] {
@@ -329,7 +329,7 @@ body {
 
 .admin-tabela-wrap {
   overflow-x: auto;
-  border: 1px solid #e1e4d9;
+  border: 1px solid #d9e5f0;
   border-radius: 8px;
   background: var(--paper);
 }
@@ -354,7 +354,7 @@ body {
 
 .admin-tabela td {
   padding: 11px 14px;
-  border-top: 1px solid #edf0e8;
+  border-top: 1px solid #e4edf5;
   color: var(--ink);
 }
 
@@ -363,7 +363,7 @@ body {
 }
 
 .admin-tabela tbody tr[data-telefone]:hover {
-  background: #f4f7f1;
+  background: #f2f7fc;
 }
 
 .admin-tabela td.mais {
@@ -378,7 +378,7 @@ body {
 
 .admin-foto-vazio {
   padding: 18px;
-  border: 1px dashed #c9d3c3;
+  border: 1px dashed #b9cde0;
   border-radius: 8px;
   color: var(--muted);
   font-size: 13px;

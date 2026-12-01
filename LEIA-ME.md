@@ -3,7 +3,7 @@
 Site 100% estático: sem login, sem Firebase, sem Cloudflare Worker, sem banco e sem chamadas externas (exceto as fontes do Google).
 Todos os dados são fictícios e ficam em `js/demo-data.js`: nenhum dado real de empresa, cliente ou contato.
 
-- `index.html`: área do participante (Início, Destaque, Catálogo, Materiais, Meu XP, Ranking), com o perfil e o editor de foto
+- `index.html`: área do participante (Início, Destaque, Serviços, Catálogo, Materiais, Meu XP, Ranking), com o perfil e o editor de foto
 - `admin.html`: painel administrativo de demonstração (Inserir XP, Resgatar XP e Estorno XP, com quantidade livre, e moderação de fotos)
 - `privacidade.html`: modelo de política de privacidade (texto fictício, sem valor jurídico)
 - `guias/`: PDFs de exemplo gerados para a demonstração
